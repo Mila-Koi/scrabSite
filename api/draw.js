@@ -201,7 +201,6 @@ export default async function handler(req, res) {
 						let radius1 = 4.5;
 						let radius2 = 12;
 						let npoints = 5;
-						let starY = 
 						p.push();
 						p.noStroke();
 						p.fill(starSymbolColor);
