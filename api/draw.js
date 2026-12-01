@@ -71,7 +71,7 @@ export default async function handler(req, res) {
                 let canvas;
 
                 p.setup = () => {
-                      createCanvas(cWidth, cHeight);
+                      canvas = p.createCanvas(cWidth, cHeight);
 
 					  bgColor = color(210, 210, 210);
 					  tripWordColor = color(230, 0, 0);
