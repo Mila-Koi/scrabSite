@@ -14,7 +14,7 @@ let boardSize = 15;
 let tileSize = Math.floor(cWidth / (boardSize + 1));
 let horizMargin = (cWidth - (tileSize * boardSize)) / 2;
 let topMargin = horizMargin;
-let botMargin = tileSize * 4;
+let botMargin = tileSize * 3;
 let cHeight = topMargin + (boardSize * tileSize) + botMargin;
 let bonusDrawArr = [];
 let bgColor;
@@ -219,12 +219,13 @@ export default async function handler(req, res) {
 						p.pop();
 
 						let boardLength = tileSize * boardSize;
-						p.textSize(tileSize * 0.7);
+						p.textSize(tileSize * 0.65);
+						p.fill("black");
 						p.textAlign(p.LEFT, p.TOP);
-						p.text("Player turn: " + playerTurn, horizMargin, boardLength + 25);
+						p.text("Player turn: " + playerTurn, horizMargin, boardLength + 35);
 						p.textAlign(p.LEFT, p.TOP);
-						p.text("Player 1 Score: " + p1Score, horizMargin, boardLength + 50);
-						p.text("Player 2 Score: " + p2Score, horizMargin, boardLength + 75);
+						p.text("Player 1 Score: " + p1Score, horizMargin, boardLength + 70);
+						p.text("Player 2 Score: " + p2Score, horizMargin, boardLength + 105);
 						//p.text("Tiles in bag: " + tileBag.length, horizMargin, rackPos[0].y + tileSize + (hideBtnVertMargin * 1.2));
 
 						p.textAlign(p.CENTER, p.CENTER);
