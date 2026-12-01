@@ -159,7 +159,7 @@ export default async function handler(req, res) {
 
 						p.background(bgColor);
 						p.textStyle(p.NORMAL);
-						p.textAlign(CENTER, CENTER);
+						p.textAlign(p.CENTER, p.CENTER);
 						for(let i = 0; i < boardSize; i++){
 							for(let j = 0; j < boardSize; j++){
 							let squareTextColor = "black";
@@ -191,7 +191,7 @@ export default async function handler(req, res) {
 							p.square(i * tileSize + horizMargin, j * tileSize + topMargin, tileSize);
 							p.fill(squareTextColor);
 							p.textSize(tileSize * 0.225);
-							p.textStyle(BOLD);
+							p.textStyle(p.BOLD);
 							p.text(squareText, (i + 0.5) * tileSize + horizMargin, (j + 0.5) * tileSize + topMargin);
 							p.push();
 							p.noStroke();
@@ -204,14 +204,14 @@ export default async function handler(req, res) {
 
 
 
-						p.textAlign(LEFT, CENTER);
+						p.textAlign(p.LEFT, p.CENTER);
 						p.text(playerTurnText, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + (hideBtnHeight / 2));
-						p.textAlign(LEFT, TOP);
+						p.textAlign(p.LEFT, p.TOP);
 						p.text("Player 1 Score: " + p1Score, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + hideBtnHeight + hideBtnVertMargin);
 						p.text("Player 2 Score: " + p2Score, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + hideBtnHeight + (1.5 * hideBtnVertMargin) + textSize());
 						//p.text("Tiles in bag: " + tileBag.length, horizMargin, rackPos[0].y + tileSize + (hideBtnVertMargin * 1.2));
 
-						p.textAlign(CENTER, CENTER);
+						p.textAlign(p.CENTER, p.CENTER);
 						for(let i = 0; i < tileArr.length; i++){
 							//tileArr[i].draw();
 						}
