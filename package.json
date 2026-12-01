@@ -20,5 +20,11 @@
   "homepage": "https://github.com/Mila-Koi/scrabSite#readme",
   "devDependencies": {
     "vercel": "^68.0.0"
+  },
+  "overrides": {
+    "canvas": "^3.2.3"
+  },
+  "dependencies": {
+    "node-p5": "^1.0.4"
   }
 }
