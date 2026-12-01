@@ -73,14 +73,14 @@ export default async function handler(req, res) {
                 p.setup = () => {
                       canvas = p.createCanvas(cWidth, cHeight);
 
-					  bgColor = color(210, 210, 210);
-					  tripWordColor = color(230, 0, 0);
-					  doubWordColor = color(255, 160, 160);
-					  tripLetterColor = color(0, 0, 230);
-					  doubLetterColor = color(160, 160, 255);
-					  boardColor = color(227, 218, 186);
-					  starColor = color(255, 210, 210);
-					  starSymbolColor = color(100, 100, 100);
+					  bgColor = p.color(210, 210, 210);
+					  tripWordColor = p.color(230, 0, 0);
+					  doubWordColor = p.color(255, 160, 160);
+					  tripLetterColor = p.color(0, 0, 230);
+					  doubLetterColor = p.color(160, 160, 255);
+					  boardColor = p.color(227, 218, 186);
+					  starColor = p.color(255, 210, 210);
+					  starSymbolColor = p.color(100, 100, 100);
 
 
 					  for(let i = 0; i < boardSize; i++){
