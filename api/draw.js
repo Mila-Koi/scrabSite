@@ -196,6 +196,12 @@ export default async function handler(req, res) {
 							}
 						}
 
+						let starX = tileSize * 7.5 + horizMargin;
+						let starY = tileSize * 7.5 + topMargin;
+						let radius1 = 4.5;
+						let radius2 = 12;
+						let npoints = 5;
+						let starY = 
 						p.push();
 						p.noStroke();
 						p.fill(starSymbolColor);
@@ -203,14 +209,14 @@ export default async function handler(req, res) {
 						let halfAngle = angle / 2.0;
 						p.beginShape();
 						for (let a = 0; a < (Math.PI * 2); a += angle){
-							let sx = x + cos(a - 0.305) * radius2;
-							let sy = y + sin(a - 0.305) * radius2;
+							let sx = starX + cos(a - 0.305) * radius2;
+							let sy = starY + sin(a - 0.305) * radius2;
 							p.vertex(sx, sy);
-							sx = x + cos(a + halfAngle - 0.305) * radius1;
-							sy = y + sin(a + halfAngle - 0.305) * radius1;
+							sx = starX + cos(a + halfAngle - 0.305) * radius1;
+							sy = starY + sin(a + halfAngle - 0.305) * radius1;
 							p.vertex(sx, sy);
 						}
-						p.endShape(CLOSE);
+						p.endShape(p.CLOSE);
 						p.pop();
 
 
