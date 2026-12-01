@@ -218,12 +218,12 @@ export default async function handler(req, res) {
 						p.endShape(p.CLOSE);
 						p.pop();
 
-			
+						let boardLength = tileSize * boardSize;
 						p.textAlign(p.LEFT, p.CENTER);
-						p.text("Player turn: " + playerTurn, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + (hideBtnHeight / 2));
+						p.text("Player turn: " + playerTurn, cWidth - 100, boardLength + 25);
 						p.textAlign(p.LEFT, p.TOP);
-						p.text("Player 1 Score: " + p1Score, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + hideBtnHeight + hideBtnVertMargin);
-						p.text("Player 2 Score: " + p2Score, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + hideBtnHeight + (1.5 * hideBtnVertMargin) + textSize());
+						p.text("Player 1 Score: " + p1Score, cWidth - 100, boardLength + 50);
+						p.text("Player 2 Score: " + p2Score, cWidth - 100, boardLength + 75);
 						//p.text("Tiles in bag: " + tileBag.length, horizMargin, rackPos[0].y + tileSize + (hideBtnVertMargin * 1.2));
 
 						p.textAlign(p.CENTER, p.CENTER);
