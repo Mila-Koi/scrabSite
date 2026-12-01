@@ -19,5 +19,4 @@ if (!response.ok) {
 
 const data = await response.json();
 
-console.log("API Response:");
-console.log(data);
+console.log(data.taco);

@@ -5,11 +5,8 @@ export default function handler(req, res) {
     });
   }
 
-  const { width, height } = req.body;
 
   return res.status(200).json({
-    message: "Your API is working!",
-    width,
-    height
+    taco: "MEOW!!!";
   });
 }
