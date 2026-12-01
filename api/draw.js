@@ -7,6 +7,6 @@ export default function handler(req, res) {
 
 
   return res.status(200).json({
-    taco: "MEOW!!!";
+    taco: "MEOW!!!"
   });
 }
