@@ -5,6 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
+const arialFont = p5.loadFont({
+    path: path.join(process.cwd(), 'fonts', 'arial.ttf'),
+    family: 'Arial'
+});
+
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
         return res.status(405).json({
@@ -56,7 +61,7 @@ export default async function handler(req, res) {
                         p.background(background);
 
                         p.fill(255);
-						p.textFont('Arial');
+						p.textFont(arialFont);
 						p.textSize(24);
 						p.textAlign(p.LEFT, p.TOP);
 						p.text(text, 50, 100);
