@@ -6,7 +6,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
 const arialFont = p5.loadFont({
-    path: path.join(process.cwd(), 'fonts', 'arial.ttf'),
+    path: path.join(process.cwd(), 'fonts', 'arial.TTF'),
     family: 'Arial'
 });
 
