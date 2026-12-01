@@ -12,11 +12,11 @@ const response = await fetch(
         })
     }
 );
-
 if (!response.ok) {
     throw new Error(`API Error: ${response.status} ${response.statusText}`);
 }
-
 const data = await response.json();
 
-console.log(data.taco);
+
+
+console.log(data.id);
