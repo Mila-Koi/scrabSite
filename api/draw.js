@@ -162,46 +162,56 @@ export default async function handler(req, res) {
 						p.textAlign(p.CENTER, p.CENTER);
 						for(let i = 0; i < boardSize; i++){
 							for(let j = 0; j < boardSize; j++){
-							let squareTextColor = "black";
-							let squareText = "";
-							if(bonusDrawArr[i][j] === "star"){
-								p.fill(starColor);
-							}
-							else if(bonusDrawArr[i][j] === "tripWord"){
-								p.fill(tripWordColor);
-								squareTextColor = "white";
-								squareText = "TRIPLE\nWORD";
-							}
-							else if(bonusDrawArr[i][j] === "tripLetter"){
-								p.fill(tripLetterColor);
-								squareTextColor = "white";
-								squareText = "TRIPLE\nLETTER";
-							}
-							else if(bonusDrawArr[i][j] === "doubWord"){
-								p.fill(doubWordColor);
-								squareText = "DOUBLE\nWORD";
-							}
-							else if(bonusDrawArr[i][j] === "doubLetter"){
-								p.fill(doubLetterColor);
-								squareText = "DOUBLE\nLETTER";
-							}
-							else{
-								p.fill(boardColor);
-							}
-							p.square(i * tileSize + horizMargin, j * tileSize + topMargin, tileSize);
-							p.fill(squareTextColor);
-							p.textSize(tileSize * 0.225);
-							p.textStyle(p.BOLD);
-							p.text(squareText, (i + 0.5) * tileSize + horizMargin, (j + 0.5) * tileSize + topMargin);
-							p.push();
-							p.noStroke();
-							p.fill(starSymbolColor);
-							star(tileSize * 7.5 + horizMargin, tileSize * 7.5 + topMargin, 4.5, 12, 5);
-							p.pop();
+								let squareTextColor = "black";
+								let squareText = "";
+								if(bonusDrawArr[i][j] === "star"){
+									p.fill(starColor);
+								}
+								else if(bonusDrawArr[i][j] === "tripWord"){
+									p.fill(tripWordColor);
+									squareTextColor = "white";
+									squareText = "TRIPLE\nWORD";
+								}
+								else if(bonusDrawArr[i][j] === "tripLetter"){
+									p.fill(tripLetterColor);
+									squareTextColor = "white";
+									squareText = "TRIPLE\nLETTER";
+								}
+								else if(bonusDrawArr[i][j] === "doubWord"){
+									p.fill(doubWordColor);
+									squareText = "DOUBLE\nWORD";
+								}
+								else if(bonusDrawArr[i][j] === "doubLetter"){
+									p.fill(doubLetterColor);
+									squareText = "DOUBLE\nLETTER";
+								}
+								else{
+									p.fill(boardColor);
+								}
+								p.square(i * tileSize + horizMargin, j * tileSize + topMargin, tileSize);
+								p.fill(squareTextColor);
+								p.textSize(tileSize * 0.225);
+								p.textStyle(p.BOLD);
+								p.text(squareText, (i + 0.5) * tileSize + horizMargin, (j + 0.5) * tileSize + topMargin);
 							}
 						}
 
-
+						p.push();
+						p.noStroke();
+						p.fill(starSymbolColor);
+						let angle = (Math.PI * 2) / npoints;
+						let halfAngle = angle / 2.0;
+						p.beginShape();
+						for (let a = 0; a < (Math.PI * 2); a += angle){
+							let sx = x + cos(a - 0.305) * radius2;
+							let sy = y + sin(a - 0.305) * radius2;
+							p.vertex(sx, sy);
+							sx = x + cos(a + halfAngle - 0.305) * radius1;
+							sy = y + sin(a + halfAngle - 0.305) * radius1;
+							p.vertex(sx, sy);
+						}
+						p.endShape(CLOSE);
+						p.pop();
 
 
 						p.textAlign(p.LEFT, p.CENTER);
