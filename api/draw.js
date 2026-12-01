@@ -56,8 +56,10 @@ export default async function handler(req, res) {
                         p.background(background);
 
                         p.fill(255);
-                        p.textSize(16);
-                        p.text(text, 50, 100);
+						p.textFont('Arial');
+						p.textSize(24);
+						p.textAlign(p.LEFT, p.TOP);
+						p.text(text, 50, 100);
 
                         const filename = await p.saveCanvas(
                             canvas,
