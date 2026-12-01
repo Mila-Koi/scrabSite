@@ -158,7 +158,7 @@ export default async function handler(req, res) {
                         p.background(bgColor);
 
 						p.background(bgColor);
-						p.textStyle(NORMAL);
+						p.textStyle(p.NORMAL);
 						p.textAlign(CENTER, CENTER);
 						for(let i = 0; i < boardSize; i++){
 							for(let j = 0; j < boardSize; j++){
