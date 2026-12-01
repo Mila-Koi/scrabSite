@@ -3,42 +3,7 @@ let boardSize = 15;
 let tileSize = Math.floor(cWidth / (boardSize + 1));
 let horizMargin = (cWidth - (tileSize * boardSize)) / 2;
 let topMargin = horizMargin;
-let hideBtnVertMargin = topMargin / 2;
-let hideBtnHeight = tileSize * 0.8;
-let hideBtnWidth = hideBtnHeight * 2;
-let hideBtnColor;
-let hideBtnText = "HIDE";
-let hideBtnX = horizMargin;
-let hideBtnY = topMargin + (boardSize * tileSize) + hideBtnVertMargin;
-let btnHorizMargin = horizMargin / 2.2;
-let subBtnVertMargin = hideBtnVertMargin;
-let subBtnHeight = hideBtnHeight;
-let subBtnWidth = subBtnHeight * 2.7;
-let subBtnColor;
-let subBtnText = "SUBMIT";
-let subBtnX = hideBtnX + hideBtnWidth + btnHorizMargin;
-let subBtnY = hideBtnY;
-let retBtnVertMargin = hideBtnVertMargin;
-let retBtnHeight = hideBtnHeight;
-let retBtnWidth = retBtnHeight * 2.8;
-let retBtnColor;
-let retBtnText = "RETURN";
-let retBtnX = subBtnX + subBtnWidth + btnHorizMargin;
-let retBtnY = hideBtnY;
-let swapBtnVertMargin = hideBtnVertMargin;
-let swapBtnHeight = hideBtnHeight;
-let swapBtnWidth = swapBtnHeight * 2;
-let swapBtnColor;
-let swapBtnText = "SWAP";
-let swapBtnX = retBtnX + retBtnWidth + btnHorizMargin;
-let swapBtnY = hideBtnY;
-let passBtnVertMargin = hideBtnVertMargin;
-let passBtnHeight = hideBtnHeight;
-let passBtnWidth = passBtnHeight * 2;
-let passBtnColor;
-let passBtnText = "PASS";
-let passBtnX = swapBtnX + swapBtnWidth + btnHorizMargin;
-let passBtnY = hideBtnY;
+
 let passCount = 0;
 let maxPasses = 4;
 let swapping = false;
@@ -62,29 +27,14 @@ let tileBag = [" ", " ", "E", "E", "E", "E", "E", "E", "E", "E", "E",
                "H", "V", "V", "W", "W", "Y", "Y", "K", "J", "X", "Q", "Z"];
 let p1Tiles = [];
 let p2Tiles = [];
-let p1RackIndices = [];
-let p2RackIndices = [];
+
 let blankChar = -1;
 let playerTurn = 1;
-let playerTurnText = "Turn: Player " + playerTurn;
+let playerTurnText = "Player Turn: " + playerTurn;
+
 let p1Score = 0;
 let p2Score = 0;
-let draggingTileIndex = -1;
-let dragOffX = 0;
-let dragOffY = 0;
-let rackPos = [];
-for(let i = 0; i < 7; i++){
-  rackPos.push({
-    x: ((horizMargin * i) / 2) + (tileSize * i) + horizMargin,
-    y: cHeight - botMargin + (hideBtnVertMargin * 2) + hideBtnHeight
-  });
-}
-let hideBtnPressed = false;
-let subBtnPressed = false;
-let retBtnPressed = false;
-let swapBtnPressed = false;
-let passBtnPressed = false;
-let tilesHidden = false;
+
 let bgColor;
 let tripWordColor;
 let doubWordColor;
@@ -93,7 +43,6 @@ let doubLetterColor;
 let boardColor;
 let starColor;
 let starSymbolColor;
-let dictionary;
 
 let charVals = new Map();
 charVals.set("", 0);
@@ -126,198 +75,9 @@ charVals.set("Y", 4);
 charVals.set("Z", 10);
 
 
-function mousePressed(){
-  if(!tilesHidden && draggingTileIndex === -1){
-    if(playerTurn === 1){
-      for(let i = 0; i < p1Tiles.length; i++){
-        if(mouseX >= p1Tiles[i].x && mouseX <= p1Tiles[i].x + tileSize && mouseY >= p1Tiles[i].y && mouseY <= p1Tiles[i].y + tileSize){
-          if(!swapping){
-            draggingTileIndex = i;
-            p1RackIndices[i] = false;
-            dragOffX = mouseX - p1Tiles[i].x;
-            dragOffY = mouseY - p1Tiles[i].y;
-            return;
-          }
-          else{
-            if(p1Tiles[i].swapping){
-              p1Tiles[i].swapping = false;
-              numSwapSelected--;
-              swappingIndices.splice(swappingIndices.indexOf(i), 1);
-            }
-            else if(tileBag.length - numSwapSelected > 0){
-              p1Tiles[i].swapping = true;
-              numSwapSelected++;
-              swappingIndices.push(i);
-            }
-          }
-        }
-      } 
-    }
-    else{
-      for(let i = 0; i < p2Tiles.length; i++){
-        if(mouseX >= p2Tiles[i].x && mouseX <= p2Tiles[i].x + tileSize && mouseY >= p2Tiles[i].y && mouseY <= p2Tiles[i].y + tileSize){
-          if(!swapping){
-            draggingTileIndex = i;
-            p2RackIndices[i] = false;
-            dragOffX = mouseX - p2Tiles[i].x;
-            dragOffY = mouseY - p2Tiles[i].y;
-            return;
-          }
-          else{
-            if(p2Tiles[i].swapping){
-              p2Tiles[i].swapping = false;
-              numSwapSelected--;
-              swappingIndices.splice(swappingIndices.indexOf(i), 1);
-            }
-            else if(tileBag.length - numSwapSelected > 0){
-              p2Tiles[i].swapping = true;
-              numSwapSelected++;
-              swappingIndices.push(i);
-            }
-          }
-        }
-      } 
-    }
-  }
-  // Would have exited function if clicked a tile, safe to resume here
-  // Don't want to enable clicking hide if a tile is grabbed
-  if(draggingTileIndex === -1){
-    if(mouseX > hideBtnX && mouseX < hideBtnX + hideBtnWidth && mouseY > hideBtnY && mouseY < hideBtnY + hideBtnHeight){
-      hideBtnPressed = true;
-    }
-    else if(mouseX > subBtnX && mouseX < subBtnX + subBtnWidth && mouseY > subBtnY && mouseY < subBtnY + subBtnHeight){
-      subBtnPressed = true;
-    }
-    else if(mouseX > retBtnX && mouseX < retBtnX + retBtnWidth && mouseY > retBtnY && mouseY < retBtnY + retBtnHeight){
-      retBtnPressed = true;
-    }
-    else if(mouseX > swapBtnX && mouseX < swapBtnX + swapBtnWidth && mouseY > swapBtnY && mouseY < swapBtnY + swapBtnHeight){
-      swapBtnPressed = true;
-    }
-    else if(mouseX > passBtnX && mouseX < passBtnX + passBtnWidth && mouseY > passBtnY && mouseY < passBtnY + passBtnHeight){
-      passBtnPressed = true;
-    }
-  }
-}
 
-function mouseReleased(){
-  if(!tilesHidden && draggingTileIndex !== -1){
-    if(playerTurn === 1){
-      let tileX = p1Tiles[draggingTileIndex].x;
-      let tileY = p1Tiles[draggingTileIndex].y;
-
-      if(tileX < horizMargin - (tileSize / 2) || tileX > cWidth - horizMargin - (tileSize / 2) ||
-         tileY < topMargin - (tileSize / 2) || tileY > topMargin + (tileSize * boardSize) - (tileSize / 2)){
-        returnOne();
-      }
-      else{
-        if(p1Tiles[draggingTileIndex].char === " "){
-          while(blankChar < 65 || (blankChar > 90 && blankChar < 97) || blankChar > 122){
-            blankChar = prompt("Enter letter for blank");
-            blankChar = blankChar.charCodeAt(0);
-          }
-          p1Tiles[draggingTileIndex].char = String.fromCharCode(blankChar).toUpperCase();
-          blankChar = -1;
-        }
-        
-        let newX = Math.round((tileX - horizMargin) / tileSize);
-        let newY = Math.round((tileY - topMargin) / tileSize);
-        let emptySpace = true;
-        for(let i = 0; i < tileArr.length; i++){
-          if(tileArr[i].boardX === newX && tileArr[i].boardY === newY){
-            emptySpace = false;
-            break;
-          }
-        }
-        for(let i = 0; i < p1Tiles.length; i++){
-          if(i === draggingTileIndex){
-            continue;
-          }
-          if(p1Tiles[i].boardX === newX && p1Tiles[i].boardY === newY){
-            emptySpace = false;
-            break;
-          }
-        }
-        if(emptySpace){
-          p1Tiles[draggingTileIndex].x = newX * tileSize + horizMargin;
-          p1Tiles[draggingTileIndex].y = newY * tileSize + topMargin;
-          p1Tiles[draggingTileIndex].boardX = newX;
-          p1Tiles[draggingTileIndex].boardY = newY;
-          p1Tiles[draggingTileIndex].onBoard = true;
-          p1RackIndices[draggingTileIndex] = false;
-          draggingTileIndex = -1;
-        }
-        else{
-          returnOne();
-        }
-      }
-    }
-    else{
-      let tileX = p2Tiles[draggingTileIndex].x;
-      let tileY = p2Tiles[draggingTileIndex].y;
-
-      if(tileX < horizMargin - (tileSize / 2) || tileX > cWidth - horizMargin - (tileSize / 2) ||
-         tileY < topMargin - (tileSize / 2) || tileY > topMargin + (tileSize * boardSize) - (tileSize / 2)){
-        returnOne();
-      }
-      else{
-        if(p2Tiles[draggingTileIndex].char === " "){
-          while(blankChar < 65 || (blankChar > 90 && blankChar < 97) || blankChar > 122){
-            blankChar = prompt("Enter letter for blank");
-            blankChar = blankChar.charCodeAt(0);
-          }
-          p2Tiles[draggingTileIndex].char = String.fromCharCode(blankChar).toUpperCase();
-          blankChar = -1;
-        }
-        
-        let newX = Math.round((tileX - horizMargin) / tileSize);
-        let newY = Math.round((tileY - topMargin) / tileSize);
-        let emptySpace = true;
-        for(let i = 0; i < tileArr.length; i++){
-          if(tileArr[i].boardX === newX && tileArr[i].boardY === newY){
-            emptySpace = false;
-            break;
-          }
-        }
-        for(let i = 0; i < p2Tiles.length; i++){
-          if(i === draggingTileIndex){
-            continue;
-          }
-          if(p2Tiles[i].boardX === newX && p2Tiles[i].boardY === newY){
-            emptySpace = false;
-            break;
-          }
-        }
-        if(emptySpace){
-          p2Tiles[draggingTileIndex].x = newX * tileSize + horizMargin;
-          p2Tiles[draggingTileIndex].y = newY * tileSize + topMargin;
-          p2Tiles[draggingTileIndex].boardX = newX;
-          p2Tiles[draggingTileIndex].boardY = newY;
-          p2Tiles[draggingTileIndex].onBoard = true;
-          p2RackIndices[draggingTileIndex] = false;
-          draggingTileIndex = -1;
-        }
-        else{
-          returnOne();
-        }
-      }
-    }
-  }
-  else if(hideBtnPressed){
-    if(mouseX > hideBtnX && mouseX < hideBtnX + hideBtnWidth && mouseY > hideBtnY && mouseY < hideBtnY + hideBtnHeight){
-      tilesHidden = !tilesHidden;
-    }
-  }
-  else if(subBtnPressed){
-    if(mouseX > subBtnX && mouseX < subBtnX + subBtnWidth && mouseY > subBtnY && mouseY < subBtnY + subBtnHeight){
-      submitWord();
-    }
-  }
-  else if(retBtnPressed){
-    if(mouseX > retBtnX && mouseX < retBtnX + retBtnWidth && mouseY > retBtnY && mouseY < retBtnY + retBtnHeight){
-      returnToRack();
-    }
-  }
+	// SWAPPING CODE
+	/*
   else if(swapBtnPressed){
     if(mouseX > swapBtnX && mouseX < swapBtnX + swapBtnWidth && mouseY > swapBtnY && mouseY < swapBtnY + swapBtnHeight){
       if(!swapping){
@@ -388,9 +148,10 @@ function mouseReleased(){
         swappingIndices = [];
       }
     }  
-  }
-  else if(passBtnPressed){
-    if(mouseX > passBtnX && mouseX < passBtnX + passBtnWidth && mouseY > passBtnY && mouseY < passBtnY + passBtnHeight){
+  }*/
+
+		// CODE FOR PASSING
+	/*
       passCount++;
       if(passCount >= maxPasses){
         gameOver();
@@ -399,34 +160,10 @@ function mouseReleased(){
         playerTurn = 3 - playerTurn;
         playerTurnText = "Turn: Player " + playerTurn;
         tilesHidden = true;
-      }
-    }
-  }
+      }*/
 
-  hideBtnPressed = false;
-  subBtnPressed = false;
-  retBtnPressed = false;
-  swapBtnPressed = false;
-  passBtnPressed = false;
-}
 
-function keyPressed(){
-  if(keyCode === 32){
-    if(swapping){
-      for(let i = 0; i < p1Tiles.length; i++){
-        p1Tiles[i].swapping = false;
-      }
-      for(let i = 0; i < p2Tiles.length; i++){
-        p2Tiles[i].swapping = false;
-      }
-      returnToRack();
-      swapping = false;
-      numSwapSelected = 0;
-      swappingIndices = [];
-    }
-  }
-}
-
+/* FUNCTION TO SUBMIT A WORD
 function submitWord(){
 // arr is a pointer to p1Tiles or p2Tiles, consider using this method
 // to clean up code in other places
@@ -759,68 +496,10 @@ function calcPoints(row, col, basePoints){
     newPoints *= 2;
   }
   return {points: newPoints, mult: newMult};
-}
+}*/
 
-function returnToRack(){
-  for(let i = 0; i < p1Tiles.length; i++){
-    p1Tiles[i].x = rackPos[i].x;
-    p1Tiles[i].y = rackPos[i].y;
-    p1Tiles[i].boardX = -1;
-    p1Tiles[i].boardY = -1;
-    p1Tiles[i].onBoard = false;
-    if(p1Tiles[i].isBlank){
-      p1Tiles[i].char = " ";
-    }
-  }
-  for(let i = 0; i < p2Tiles.length; i++){
-    p2Tiles[i].x = rackPos[i].x;
-    p2Tiles[i].y = rackPos[i].y;
-    p2Tiles[i].boardX = -1;
-    p2Tiles[i].boardY = -1;
-    p2Tiles[i].onBoard = false;
-    if(p2Tiles[i].isBlank){
-      p2Tiles[i].char = " ";
-    }
-  }
-  draggingTileIndex = -1;
-}
 
-function returnOne(){
-  let rackIndices;
-  let pTiles;
-  if(playerTurn === 1){
-    rackIndices = p1RackIndices;
-    pTiles = p1Tiles;
-  }
-  else{
-    rackIndices = p2RackIndices;
-    pTiles = p2Tiles;
-  }
-
-  for(let i = 0; i < rackIndices.length; i++){
-    if(!rackIndices[i]){
-      let tempTile = pTiles[i];
-      pTiles[i] = pTiles[draggingTileIndex];
-      resetTile(pTiles[i], i);
-      pTiles[draggingTileIndex] = tempTile;
-      rackIndices[i] = true;
-      draggingTileIndex = -1;
-      break;
-    }
-  }
-}
-
-function resetTile(t, index){
-  t.x = rackPos[index].x;
-  t.y = rackPos[index].y;
-  t.boardX = -1;
-  t.boardY = -1;
-  t.onBoard = false;
-  if(t.isBlank){
-    t.char = " ";
-  }
-}
-
+/* FUNCTION FOR ENDING GAME
 function gameOver(){
   let origP1Score = p1Score;
   let origP2Score = p2Score;
@@ -893,10 +572,11 @@ function gameOver(){
   alert(alertMessage);
   noLoop();
   return;
-}
+}*/
 
 async function setup() {
-  dictionary = await loadStrings("dictionary.txt");
+	
+//dictionary = await loadStrings("dictionary.txt");
   createCanvas(cWidth, cHeight);
 
   bgColor = color(210, 210, 210);
@@ -907,12 +587,7 @@ async function setup() {
   boardColor = color(227, 218, 186);
   starColor = color(255, 210, 210);
   starSymbolColor = color(100, 100, 100);
-  hideBtnColor = color(139, 252, 218);
-  subBtnColor = color(139, 252, 218);
-  retBtnColor = color(139, 252, 218);
-  swapBtnColor = color(139, 252, 218);
-  passBtnColor = color(139, 252, 218);
-  swappingTextColor = color(255, 0, 0);
+
 
   for(let i = 0; i < boardSize; i++){
     let rowArr = [];
@@ -984,6 +659,7 @@ async function setup() {
   bonusDrawArr[14][11] = "doubLetter";
   bonusUsedArr = structuredClone(bonusDrawArr);
 
+	/* CODE FOR ALLOCATING INITIAL TILES
   for(let i = 0; i < 7; i++){
     let randTileIndex = Math.floor(Math.random() * tileBag.length);
     p1Tiles.push(new tile(rackPos[i].x, rackPos[i].y, tileBag[randTileIndex]));
@@ -1001,7 +677,7 @@ async function setup() {
     }
     p2RackIndices.push(true);
     tileBag.splice(randTileIndex, 1);
-  }
+  }*/
 }
 
 function star(x, y, radius1, radius2, npoints){
@@ -1064,25 +740,8 @@ function draw() {
     }
   }
 
-  fill(hideBtnColor);
-  rect(hideBtnX, hideBtnY, hideBtnWidth, hideBtnHeight);
-  fill(subBtnColor);
-  rect(subBtnX, subBtnY, subBtnWidth, subBtnHeight);
-  fill(retBtnColor);
-  rect(retBtnX, retBtnY, retBtnWidth, retBtnHeight);
-  fill(swapBtnColor);
-  rect(swapBtnX, swapBtnY, swapBtnWidth, swapBtnHeight);
-  fill(passBtnColor);
-  rect(passBtnX, passBtnY, passBtnWidth, passBtnHeight);
-  fill("black");
-  textStyle(NORMAL);
-  textSize(hideBtnHeight * 0.6);
-  hideBtnText = tilesHidden ? "SHOW" : "HIDE";
-  text(hideBtnText, hideBtnX + (hideBtnWidth / 2), hideBtnY + (hideBtnHeight / 2));
-  text(subBtnText, subBtnX + (subBtnWidth / 2), subBtnY + (subBtnHeight / 2));
-  text(retBtnText, retBtnX + (retBtnWidth / 2), retBtnY + (retBtnHeight / 2));
-  text(swapBtnText, swapBtnX + (swapBtnWidth / 2), swapBtnY + (swapBtnHeight / 2));
-  text(passBtnText, passBtnX + (passBtnWidth / 2), passBtnY + (passBtnHeight / 2));
+
+
 
   textAlign(LEFT, CENTER);
   text(playerTurnText, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + (hideBtnHeight / 2));
@@ -1100,53 +759,5 @@ function draw() {
   textAlign(CENTER, CENTER);
   for(let i = 0; i < tileArr.length; i++){
     tileArr[i].draw();
-  }
-  if(playerTurn === 1){
-    for(let i = 0; i < p1Tiles.length; i++){
-      p1Tiles[i].draw();
-    }
-    if(draggingTileIndex !== -1){
-      p1Tiles[draggingTileIndex].x = mouseX - dragOffX;
-      p1Tiles[draggingTileIndex].y = mouseY - dragOffY;
-      p1Tiles[draggingTileIndex].draw();
-    }
-  }
-  else{
-    for(let i = 0; i < p2Tiles.length; i++){
-      p2Tiles[i].draw();
-    }
-    if(draggingTileIndex !== -1){
-      p2Tiles[draggingTileIndex].x = mouseX - dragOffX;
-      p2Tiles[draggingTileIndex].y = mouseY - dragOffY;
-      p2Tiles[draggingTileIndex].draw();
-    }
-  }
-
-  if(tilesHidden){
-    fill("black");
-    rect(hideBtnX, hideBtnY + hideBtnHeight + hideBtnVertMargin, (tileSize * 7) + ((horizMargin / 2) * 6), tileSize);
-  }
-
-  if(mouseX > hideBtnX && mouseX < hideBtnX + hideBtnWidth && mouseY > hideBtnY && mouseY < hideBtnY + hideBtnHeight){
-    hideBtnColor = color(171, 255, 233);
-  }
-  else if(mouseX > subBtnX && mouseX < subBtnX + subBtnWidth && mouseY > subBtnY && mouseY < subBtnY + subBtnHeight){
-    subBtnColor = color(171, 255, 233);
-  }
-  else if(mouseX > retBtnX && mouseX < retBtnX + retBtnWidth && mouseY > retBtnY && mouseY < retBtnY + retBtnHeight){
-    retBtnColor = color(171, 255, 233);
-  }
-  else if(mouseX > swapBtnX && mouseX < swapBtnX + swapBtnWidth && mouseY > swapBtnY && mouseY < swapBtnY + swapBtnHeight){
-    swapBtnColor = color(171, 255, 233);
-  }
-  else if(mouseX > passBtnX && mouseX < passBtnX + passBtnWidth && mouseY > passBtnY && mouseY < passBtnY + passBtnHeight){
-    passBtnColor = color(171, 255, 233);
-  }
-  else{
-    hideBtnColor = color(139, 252, 218);
-    subBtnColor = color(139, 252, 218);
-    retBtnColor = color(139, 252, 218);
-    swapBtnColor = color(139, 252, 218);
-    passBtnColor = color(139, 252, 218);
   }
 }
