@@ -218,9 +218,9 @@ export default async function handler(req, res) {
 						p.endShape(p.CLOSE);
 						p.pop();
 
-
+			
 						p.textAlign(p.LEFT, p.CENTER);
-						p.text(playerTurnText, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + (hideBtnHeight / 2));
+						p.text("Player turn: " + playerTurn, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + (hideBtnHeight / 2));
 						p.textAlign(p.LEFT, p.TOP);
 						p.text("Player 1 Score: " + p1Score, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + hideBtnHeight + hideBtnVertMargin);
 						p.text("Player 2 Score: " + p2Score, passBtnX + passBtnWidth + (tileSize * 0.75), hideBtnY + hideBtnHeight + (1.5 * hideBtnVertMargin) + textSize());
